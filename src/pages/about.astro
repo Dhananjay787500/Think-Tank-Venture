@@ -160,7 +160,7 @@ const description =
   </section>
 
   <!-- Security -->
-  <section class="section section--dark">
+  <section class="section section--alt">
     <div class="container grid grid-2" style="align-items:center;gap:var(--space-16)">
       <div class="reveal">
         <span class="eyebrow">Trust & security</span>
@@ -169,7 +169,7 @@ const description =
           Your data is sensitive — we treat it that way. We operate under strict confidentiality
           practices designed to protect your datasets throughout the engagement:
         </p>
-        <ul class="check-list check-list--light" style="margin-top:16px">
+        <ul class="check-list" style="margin-top:16px">
           <li>Role-based access controls and least-privilege tooling</li>
           <li>Encrypted data transfer and storage</li>
           <li>Confidentiality agreements with team members</li>
@@ -182,16 +182,16 @@ const description =
         </p>
       </div>
       <div class="reveal" style="--reveal-delay:120ms">
-        <div class="glass-dark-card">
+        <div class="card">
           <div class="row" style="gap:12px;margin-bottom:16px">
-            <div class="icon-chip" style="background:rgba(99,102,241,.2);border-color:rgba(129,140,248,.4);color:#c7d2fe"><Icon name="lock" size={22} /></div>
-            <h3 style="margin:0;color:#fff">Security checklist</h3>
+            <div class="icon-chip"><Icon name="lock" size={22} /></div>
+            <h3 style="margin:0">Security checklist</h3>
           </div>
-          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Access control</dt><dd>RBAC + SSO ready</dd></div>
-          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Encryption</dt><dd>AES-256 at rest / TLS 1.3</dd></div>
-          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Retention</dt><dd>Configurable / auto-purge</dd></div>
-          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Compliance</dt><dd>NDA · DPA available</dd></div>
-          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Audit trail</dt><dd>Full label provenance</dd></div>
+          <div class="spec-row"><dt>Access control</dt><dd>RBAC + SSO ready</dd></div>
+          <div class="spec-row"><dt>Encryption</dt><dd>AES-256 at rest / TLS 1.3</dd></div>
+          <div class="spec-row"><dt>Retention</dt><dd>Configurable / auto-purge</dd></div>
+          <div class="spec-row"><dt>Compliance</dt><dd>NDA · DPA available</dd></div>
+          <div class="spec-row"><dt>Audit trail</dt><dd>Full label provenance</dd></div>
         </div>
       </div>
     </div>
@@ -220,13 +220,4 @@ const description =
   }
   .crumbs a { color: var(--brand-600); font-weight: 600; }
   .about-svg { width: 100%; height: auto; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); }
-  .glass-dark-card {
-    background: rgba(255,255,255,.05);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: var(--r-xl);
-    padding: var(--space-8);
-    backdrop-filter: blur(12px);
-  }
-  .spec-row dt { color: #8291b3; }
-  .spec-row dd { color: #fff; }
 </style>

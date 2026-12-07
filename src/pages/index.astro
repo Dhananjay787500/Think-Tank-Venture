@@ -139,8 +139,9 @@ const description =
   </section>
 
   <!-- ============ WORKFLOW ============ -->
-  <section class="section section--dark" style="position:relative;overflow:hidden">
-    <div class="blob blob--indigo" style="width:480px;height:480px;top:-160px;left:-120px;opacity:.25"></div>
+  <section class="section section--alt" style="position:relative;overflow:hidden">
+    <div class="blob blob--indigo" style="width:480px;height:480px;top:-160px;left:-120px;opacity:.16"></div>
+    <div class="blob blob--cyan" style="width:380px;height:380px;bottom:-140px;right:-100px;opacity:.14"></div>
     <div class="container" style="position:relative">
       <SectionHead
         dark
@@ -300,13 +301,15 @@ const description =
     position: relative;
     padding: var(--space-6);
     border-radius: var(--r-xl);
-    background: rgba(255,255,255,.04);
-    border: 1px solid rgba(255,255,255,.1);
-    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med), box-shadow var(--dur-med);
   }
   .workflow-step:hover {
     transform: translateY(-4px);
-    border-color: rgba(129,140,248,.5);
+    border-color: var(--brand-200);
+    box-shadow: var(--shadow-md);
   }
   .workflow-node {
     position: relative;
@@ -346,8 +349,8 @@ const description =
     background-size: 12px 2px;
     animation: bg-flow 1s linear infinite;
   }
-  .workflow-step h3 { color: #fff; }
-  .workflow-step p { color: #aab6d6; }
+  .workflow-step h3 { color: var(--text); }
+  .workflow-step p { color: var(--text-muted); }
 
   .industry-card {
     display: block;
