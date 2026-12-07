@@ -2,9 +2,6 @@
 
 The site builds to plain static HTML in `dist/` — it works on any static host.
 
-> **Hosting on Google with thinktankventure.in?** Follow the dedicated step-by-step guide:
-> **[GOOGLE-HOSTING.md](GOOGLE-HOSTING.md)** (Firebase Hosting + custom domain + DNS).
-
 ## Prerequisites
 
 ```bash
