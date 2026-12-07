@@ -32,7 +32,7 @@ A premium, fully static marketing website for a professional **data annotation a
 
 ```
 ├── public/
-│   ├── logo/think-tank-venture-logo.jpg  # Brand logo
+│   ├── logo/think-tank-venture-logo.png  # Brand logo
 │   ├── favicon.svg            # Browser favicon
 │   ├── og-image.svg           # Social share image
 │   └── robots.txt
@@ -77,7 +77,7 @@ Everything business-specific lives in **two files** — you rarely need to touch
 
 - `src/config/site.ts` + `.env.example` — company name, email, phone, location, LinkedIn, Formspree ID
 - `src/data/content.ts` — services, industries, workflow, values, job listings
-- `public/logo/think-tank-venture-logo.jpg` — logo artwork
+- `public/logo/think-tank-venture-logo.png` — logo artwork
 
 See **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)** for step-by-step branding instructions and **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for Vercel / Netlify / GitHub Pages.
 

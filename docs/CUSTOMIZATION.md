@@ -21,9 +21,9 @@ The company name also appears inside the logo SVG text — update it in `public/
 
 ## 2. Logo & favicon
 
-- **Logo:** the current logo is `public/logo/think-tank-venture-logo.jpg`, referenced in `src/components/Navbar.astro` and `src/components/Footer.astro`.
+- **Logo:** the current logo is `public/logo/think-tank-venture-logo.png` (transparent mark), referenced in `src/components/Navbar.astro` and `src/components/Footer.astro` alongside a text wordmark.
   - To replace it, add your file to `public/logo/` and update the `src` in both components.
-  - Prefer SVG or PNG **with transparency** — JPGs have a solid background that shows as a box on the dark footer (a white chip is applied automatically).
+  - Prefer SVG or PNG **with transparency** so it sits cleanly on both light and dark backgrounds.
 - **Favicon:** replace `public/favicon.svg` (keep it square, simple, recognizable at 16×16).
 - **Social share image:** replace `public/og-image.svg` (1200×630 recommended).
 
