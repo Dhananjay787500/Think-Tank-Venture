@@ -7,8 +7,11 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 <header class="navbar fixed top-0 inset-x-0 z-50">
   <div class="container row row--between" style="height:76px">
-    <a href="/" aria-label={`${site.name} — home`}>
-      <img src="/logo/think-tank-venture-logo.jpg" alt={`${site.name} logo`} height="46" style="height:46px;width:auto;display:block" />
+    <a href="/" class="row" aria-label={`${site.name} — home`} style="gap:12px">
+      <img src="/logo/think-tank-venture-logo.png" alt="" height="44" width="44" style="height:44px;width:44px;object-fit:contain;display:block" />
+      <span style="font-family:var(--font-display);font-weight:700;font-size:1.12rem;letter-spacing:-0.02em;line-height:1.1">
+        Think Tank<br /><span style="background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent">Venture</span>
+      </span>
     </a>
 
     <nav class="desktop-nav" aria-label="Primary">
