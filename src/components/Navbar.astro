@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="navbar fixed top-0 inset-x-0 z-50">
+<header class="navbar" id="site-header">
   <div class="container row row--between" style="height:76px">
     <a href="/" class="row" aria-label={`${site.name} — home`} style="gap:12px">
       <img src="/logo/think-tank-venture-icon.png" alt="" height="44" width="44" style="height:44px;width:44px;object-fit:contain;display:block" />
@@ -79,6 +79,14 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 </header>
 
 <style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: transparent;
+  }
   .desktop-nav {
     display: none;
   }
@@ -153,6 +161,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
   function setMenu(open: boolean) {
     menu?.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     const icon = toggle?.querySelector('svg');
