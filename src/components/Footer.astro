@@ -16,18 +16,15 @@ const services = [
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="row" style="gap:12px;margin-bottom:16px" aria-label={`${site.name} — home`}>
-          <img src="/logo/logo.svg" alt="" width="42" height="42" style="height:42px;width:auto" />
-          <span style="font-family:var(--font-display);font-weight:700;font-size:1.15rem">
-            Data<span style="background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent">Forge</span> AI
-          </span>
+        <a href="/" aria-label={`${site.name} — home`} style="display:inline-block;margin-bottom:16px;background:#fff;padding:10px 16px;border-radius:14px">
+          <img src="/logo/think-tank-venture-logo.jpg" alt={`${site.name} logo`} height="40" style="height:40px;width:auto;display:block" />
         </a>
         <p style="max-width:34ch;font-size:0.92rem">
           {site.tagline}. We help AI teams turn complex raw data into accurate, structured,
           production-ready training datasets.
         </p>
         <div class="row" style="gap:10px;margin-top:20px">
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="DataForge AI on LinkedIn">
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Think Tank Venture on LinkedIn">
             <Icon name="linkedin" size={18} />
           </a>
           <a href={`mailto:${site.email}`} class="social-link" aria-label={`Email ${site.email}`}>

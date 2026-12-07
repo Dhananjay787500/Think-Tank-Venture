@@ -1,4 +1,4 @@
-# DataForge AI — Corporate Website
+# Think Tank Venture — Corporate Website
 
 A premium, fully static marketing website for a professional **data annotation and AI data services** company. Built with [Astro](https://astro.build) (Static Site Generation), TypeScript, and a custom CSS design system with lightweight CSS/SVG 3D visuals.
 
@@ -32,7 +32,7 @@ A premium, fully static marketing website for a professional **data annotation a
 
 ```
 ├── public/
-│   ├── logo/logo.svg          # Brand logo (replace with your own)
+│   ├── logo/think-tank-venture-logo.jpg  # Brand logo
 │   ├── favicon.svg            # Browser favicon
 │   ├── og-image.svg           # Social share image
 │   └── robots.txt
@@ -77,7 +77,7 @@ Everything business-specific lives in **two files** — you rarely need to touch
 
 - `src/config/site.ts` + `.env.example` — company name, email, phone, location, LinkedIn, Formspree ID
 - `src/data/content.ts` — services, industries, workflow, values, job listings
-- `public/logo/logo.svg` — logo artwork
+- `public/logo/think-tank-venture-logo.jpg` — logo artwork
 
 See **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)** for step-by-step branding instructions and **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for Vercel / Netlify / GitHub Pages.
 
@@ -114,4 +114,4 @@ git push -u origin main
 | Mobile nav, form validation, honeypot | ✅ implemented (client-side) |
 | `prefers-reduced-motion` | ✅ animations disabled, content visible |
 
-*Note: no company logo file was supplied with the project, so a placeholder brand mark (`public/logo/logo.svg`) is included — replace it with your own artwork (see CUSTOMIZATION.md).*
+*Note: `public/favicon.svg` is a generic app icon; replace it with a mark derived from your logo for best results (see CUSTOMIZATION.md).*

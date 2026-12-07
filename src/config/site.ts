@@ -6,7 +6,7 @@
  */
 
 export const site = {
-  name: import.meta.env.PUBLIC_COMPANY_NAME ?? 'DataForge AI',
+  name: import.meta.env.PUBLIC_COMPANY_NAME ?? 'Think Tank Venture',
   tagline: 'High-quality data annotation for intelligent AI',
   description:
     'Professional data annotation and AI data services: image, video, audio, text, LiDAR/3D annotation and model evaluation with human-in-the-loop quality assurance.',

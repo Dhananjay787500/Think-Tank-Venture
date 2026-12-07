@@ -34,7 +34,7 @@ const description = '…150–160 chars, include primary keyword…';
 <BaseLayout title={title} description={description} path="/services">
 ```
 
-- Title gets `| DataForge AI` appended automatically.
+- Title gets `| Think Tank Venture` appended automatically.
 - `path` must match the route (`/services`, not `services`) — used for canonical + OG URLs.
 - Keep descriptions unique per page; Google shows ~155 chars.
 

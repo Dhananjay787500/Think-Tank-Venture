@@ -7,7 +7,7 @@ Everything you need to rebrand the site is in **three places**. You do not need 
 **File:** `src/config/site.ts` (or override with `.env` — see `.env.example`)
 
 ```ts
-name:        'DataForge AI'        → PUBLIC_COMPANY_NAME
+name:        'Think Tank Venture' → PUBLIC_COMPANY_NAME
 email:       'hello@example.com'   → PUBLIC_SUPPORT_EMAIL
 phone:       '+1 (555) 000-0000'   → PUBLIC_PHONE
 location:    'San Francisco, CA'   → PUBLIC_LOCATION
@@ -21,8 +21,9 @@ The company name also appears inside the logo SVG text — update it in `public/
 
 ## 2. Logo & favicon
 
-- **Logo:** replace `public/logo/logo.svg` with your own SVG (recommended) or PNG.
-  - Update references if you change the filename: search for `logo/logo.svg` in `src/components/Navbar.astro` and `src/components/Footer.astro`.
+- **Logo:** the current logo is `public/logo/think-tank-venture-logo.jpg`, referenced in `src/components/Navbar.astro` and `src/components/Footer.astro`.
+  - To replace it, add your file to `public/logo/` and update the `src` in both components.
+  - Prefer SVG or PNG **with transparency** — JPGs have a solid background that shows as a box on the dark footer (a white chip is applied automatically).
 - **Favicon:** replace `public/favicon.svg` (keep it square, simple, recognizable at 16×16).
 - **Social share image:** replace `public/og-image.svg` (1200×630 recommended).
 
