@@ -12,7 +12,7 @@ const services = [
 ];
 ---
 
-<footer class="footer" style="padding-top:var(--space-16);background:var(--bg-soft);border-top:1px solid var(--border)">
+<footer class="footer" style="padding-top:var(--space-16);background:var(--grad-dark);border-top:1px solid rgba(129,140,248,.25)">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -102,6 +102,10 @@ const services = [
 <style>
   .footer {
     padding-bottom: var(--space-8);
+    color: #dbe2f5;
+  }
+  .footer-brand p {
+    color: #aab6d6;
   }
   .footer-grid {
     display: grid;
@@ -123,7 +127,7 @@ const services = [
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--text);
+    color: #fff;
     margin-bottom: var(--space-4);
   }
   .footer-list li {
@@ -131,11 +135,11 @@ const services = [
     font-size: 0.92rem;
   }
   .footer-list a {
-    color: var(--text-muted);
+    color: #aab6d6;
     transition: color var(--dur-fast);
   }
   .footer-list a:hover {
-    color: var(--brand-600);
+    color: #fff;
   }
   .footer-contact li {
     display: flex;
@@ -143,7 +147,7 @@ const services = [
     gap: 10px;
   }
   .footer-contact svg {
-    color: var(--brand-500);
+    color: var(--brand-300);
     flex-shrink: 0;
   }
   .social-link {
@@ -153,9 +157,9 @@ const services = [
     width: 40px;
     height: 40px;
     border-radius: var(--r-full);
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #c4cde4;
     transition:
       color var(--dur-fast),
       border-color var(--dur-fast),
@@ -163,17 +167,17 @@ const services = [
   }
   .social-link:hover {
     color: #fff;
-    background: var(--brand-600);
-    border-color: var(--brand-600);
+    border-color: var(--brand-400);
+    background: rgba(99, 102, 241, 0.2);
     transform: translateY(-2px);
   }
   .footer-bottom {
-    color: var(--text-faint);
+    color: #8291b3;
   }
   .footer-bottom a {
-    color: var(--text-muted);
+    color: #aab6d6;
   }
   .footer-bottom a:hover {
-    color: var(--brand-600);
+    color: #fff;
   }
 </style>
