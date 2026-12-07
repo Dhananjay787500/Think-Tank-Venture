@@ -16,7 +16,7 @@ export const site = {
   location:
     import.meta.env.PUBLIC_LOCATION ??
     'Office No: 603, 7th Floor, Opposite Zensar Company, Pune',
-  linkedin: import.meta.env.PUBLIC_LINKEDIN ?? 'https://www.linkedin.com/company/example',
+  linkedin: import.meta.env.PUBLIC_LINKEDIN ?? 'https://www.linkedin.com/company/thinktank-venture/home/',
   hours: import.meta.env.PUBLIC_BUSINESS_HOURS ?? 'Mon – Fri, 9:00 – 18:00 (GMT)',
   formspreeId: import.meta.env.PUBLIC_FORMSPREE_ID ?? '',
   formspreeEndpoint:
