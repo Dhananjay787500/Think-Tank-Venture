@@ -1,0 +1,173 @@
+---
+import { navLinks, site } from '../config/site';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="navbar fixed top-0 inset-x-0 z-50">
+  <div class="container row row--between" style="height:76px">
+    <a href="/" class="row" aria-label={`${site.name} — home`} style="gap:12px">
+      <img src="/logo/logo.svg" alt={`${site.name} logo`} width="42" height="42" style="height:42px;width:auto" />
+      <span style="font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-0.02em">
+        Data<span style="background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent">Forge</span> AI
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <ul class="row" style="gap:4px">
+        {
+          navLinks.map((l) => {
+            const active = l.href === '/' ? path === '/' : path.startsWith(l.href);
+            return (
+              <li>
+                <a
+                  href={l.href}
+                  class={`nav-link link-underline ${active ? 'is-active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {l.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="row" style="gap:12px">
+      <a href="/contact" class="btn btn--primary btn--sm desktop-cta">
+        Get a Quote <Icon name="arrow-right" size={16} />
+      </a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu glass" id="mobile-menu" aria-label="Mobile">
+    <ul class="stack" style="padding:12px 24px 24px">
+      {
+        navLinks.map((l) => {
+          const active = l.href === '/' ? path === '/' : path.startsWith(l.href);
+          return (
+            <li>
+              <a
+                href={l.href}
+                class={`mobile-link ${active ? 'is-active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+              >
+                {l.label}
+              </a>
+            </li>
+          );
+        })
+      }
+      <li style="margin-top:8px">
+        <a href="/contact" class="btn btn--primary" style="width:100%">
+          Get a Quote <Icon name="arrow-right" size={16} />
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .desktop-nav {
+    display: none;
+  }
+  .desktop-cta {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .desktop-nav {
+      display: block;
+    }
+    .desktop-cta {
+      display: inline-flex;
+    }
+    .nav-toggle {
+      display: none;
+    }
+  }
+  .nav-link {
+    padding: 10px 14px;
+    font-weight: 500;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+    border-radius: var(--r-md);
+    transition: color var(--dur-fast), background var(--dur-fast);
+  }
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--bg-soft);
+  }
+  .nav-link.is-active {
+    color: var(--brand-600);
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .mobile-menu {
+    position: absolute;
+    top: 76px;
+    left: 12px;
+    right: 12px;
+    border-radius: var(--r-xl);
+  }
+  .mobile-link {
+    display: block;
+    padding: 12px 8px;
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-link.is-active {
+    color: var(--brand-600);
+  }
+  .mobile-link:last-of-type {
+    border-bottom: none;
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const header = document.querySelector('.navbar');
+
+  function setMenu(open: boolean) {
+    menu?.classList.toggle('is-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    const icon = toggle?.querySelector('svg');
+    if (icon) icon.outerHTML = open
+      ? '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+      : '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>';
+  }
+
+  toggle?.addEventListener('click', () => setMenu(!menu?.classList.contains('is-open')));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

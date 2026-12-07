@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IndustryVisual from '../components/IndustryVisual.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { industries } from '../data/content';
+
+const title = 'Industries';
+const description =
+  'Domain-aware data annotation for autonomous vehicles, healthcare AI, retail, robotics, agriculture, and enterprise AI — with expert guidelines and rigorous QA.';
+---
+
+<BaseLayout title={title} description={description} path="/industries">
+  <section class="page-hero">
+    <div class="blob blob--indigo" style="width:420px;height:420px;top:-140px;right:-80px;opacity:.3"></div>
+    <div class="container" style="position:relative">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Industries</span>
+      </nav>
+      <h1>Data Solutions <span class="text-gradient">Across Industries.</span></h1>
+      <p class="lead" style="max-width:62ch;margin-inline:auto">
+        Every domain has its own definition of "correct." Our annotators are trained on
+        industry-specific guidelines so your models learn the nuances that matter.
+      </p>
+    </div>
+  </section>
+
+  {industries.map((ind, i) => (
+    <section class={`section ${i % 2 === 1 ? 'section--alt' : ''}`} id={ind.id}>
+      <div class="container ind-row">
+        <div class={`ind-visual-wrap reveal ${i % 2 === 1 ? 'ind-visual-wrap--last' : ''}`}>
+          <IndustryVisual icon={ind.icon} />
+        </div>
+        <div class={`reveal ${i % 2 === 1 ? 'ind-copy--last' : ''}`} style="--reveal-delay:100ms">
+          <div class="row" style="gap:14px;margin-bottom:18px">
+            <div class="icon-chip icon-chip--lg"><Icon name={ind.icon} size={30} /></div>
+            <h2 style="font-size:clamp(1.5rem,2.8vw,2rem);margin:0">{ind.title}</h2>
+          </div>
+
+          <div class="ind-block">
+            <h3><Icon name="target" size={17} /> The challenge</h3>
+            <p>{ind.challenge}</p>
+          </div>
+          <div class="ind-block">
+            <h3><Icon name="sparkles" size={17} /> How we help</h3>
+            <p>{ind.solution}</p>
+          </div>
+
+          <h3 style="font-size:.95rem;margin-top:20px;margin-bottom:10px">Annotation applications</h3>
+          <ul class="check-list">
+            {ind.applications.map((a) => <li>{a}</li>)}
+          </ul>
+
+          <a href="/contact" class="btn btn--primary btn--sm" style="margin-top:14px">
+            Discuss {ind.title.split(' ')[0].toLowerCase()} requirements <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CTA
+    title="Have a dataset ready?"
+    description="Share your data samples and project goals — we'll scope the annotation approach and send a detailed proposal."
+    primaryLabel="Request a Consultation"
+    secondaryLabel="View Services"
+    secondaryHref="/services"
+  />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: calc(76px + var(--space-16)) 0 var(--space-16);
+    overflow: hidden;
+    background: linear-gradient(180deg, #f4f6fd 0%, var(--bg) 100%);
+    text-align: center;
+  }
+  .crumbs {
+    font-size: .85rem;
+    color: var(--text-faint);
+    margin-bottom: var(--space-4);
+  }
+  .crumbs a { color: var(--brand-600); font-weight: 600; }
+  .ind-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: center;
+  }
+  @media (max-width: 960px) {
+    .ind-row { grid-template-columns: 1fr; gap: var(--space-8); }
+    .ind-visual-wrap--last { order: -1; }
+    .ind-copy--last { order: 0; }
+  }
+  .ind-block {
+    margin-bottom: var(--space-6);
+  }
+  .ind-block h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .95rem;
+    color: var(--brand-700);
+    margin-bottom: 8px;
+  }
+  .ind-block h3 svg { color: var(--brand-500); }
+  .ind-block p { margin: 0; font-size: .95rem; }
+</style>

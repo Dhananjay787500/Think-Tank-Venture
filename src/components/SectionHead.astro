@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** If true, render title with gradient on last word group */
+  description?: string;
+  align?: 'left' | 'center';
+  dark?: boolean;
+}
+
+const { eyebrow, title, description, align = 'center' } = Astro.props;
+---
+
+<div class={`section-head reveal ${align === 'center' ? 'text-center' : ''}`}>
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <h2>{title}</h2>
+  {description && <p class="lead">{description}</p>}
+</div>

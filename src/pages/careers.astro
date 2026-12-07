@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { jobs, jobCategories } from '../data/content';
+import { site } from '../config/site';
+
+const title = 'Careers';
+const description =
+  'Build the future of AI with us. Join a team of annotators, quality analysts, and AI data operations professionals shaping the next generation of intelligent systems.';
+
+const perks = [
+  { icon: 'sparkles', title: 'Meaningful work', text: 'Your labels directly train the AI systems shaping industries — from healthcare to autonomous vehicles.' },
+  { icon: 'graduation-cap', title: 'Learning & development', text: 'Structured onboarding, modality-specific training, and clear skill ladders from annotator to reviewer and beyond.' },
+  { icon: 'trending-up', title: 'Professional growth', text: 'Defined progression paths into quality, operations, tooling, and project management roles.' },
+  { icon: 'users', title: 'Collaborative culture', text: 'Work alongside specialists who care about precision — with feedback loops that make you better at your craft.' },
+];
+---
+
+<BaseLayout title={title} description={description} path="/careers">
+  <section class="page-hero">
+    <div class="blob blob--indigo" style="width:420px;height:420px;top:-140px;right:-80px;opacity:.3"></div>
+    <div class="container" style="position:relative;text-align:center">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Careers</span>
+      </nav>
+      <h1>Build the Future of AI <span class="text-gradient">with Us.</span></h1>
+      <p class="lead" style="max-width:62ch;margin-inline:auto">
+        We hire for curiosity and care about quality. Whether you're a fresher starting in data
+        operations or an experienced specialist, there's a path here.
+      </p>
+      <div class="row wrap" style="justify-content:center;margin-top:28px">
+        <a href="#openings" class="btn btn--primary">View openings <Icon name="arrow-right" size={16} /></a>
+        <a href={`mailto:${site.email}?subject=Career%20inquiry`} class="btn btn--ghost">Send an introduction</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why work with us -->
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="Life at DataForge" title="Why Work With Us" />
+      <div class="grid grid-4" style="margin-top:var(--space-12)">
+        {perks.map((p, i) => (
+          <div class="card card--flat reveal" style={`--reveal-delay:${i * 70}ms`}>
+            <div class="icon-chip" style="margin-bottom:14px"><Icon name={p.icon} /></div>
+            <h3 style="font-size:1.02rem">{p.title}</h3>
+            <p style="font-size:.88rem;margin:0">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Freshers note -->
+  <section class="section section--alt">
+    <div class="container" style="max-width:820px">
+      <div class="card reveal" style="text-align:center;padding:var(--space-10)">
+        <div class="icon-chip icon-chip--lg" style="margin:0 auto 18px"><Icon name="graduation-cap" size={30} /></div>
+        <h2 style="font-size:1.6rem">New to data annotation? You're welcome here.</h2>
+        <p class="lead" style="margin-inline:auto">
+          We hire freshers and career-switchers into our training program. You'll learn annotation
+          tools, QA practices, and domain basics through structured modules and supervised
+          production work — no prior experience required for entry-level roles.
+        </p>
+        <a href="/contact?subject=Fresher%20application" class="btn btn--primary" style="margin-top:8px">
+          Apply as a Fresher <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Openings -->
+  <section class="section" id="openings">
+    <div class="container">
+      <SectionHead
+        eyebrow="Openings"
+        title="Current Openings"
+        description="Sample listings shown for illustration — active vacancies are posted as they open. Send an introduction and we'll keep your profile on file."
+      />
+      <div class="job-groups" style="margin-top:var(--space-12)">
+        {jobCategories.map((cat) => (
+          <div class="job-group reveal">
+            <h3 class="job-group-title">{cat.label}</h3>
+            <div class="stack" style="gap:12px">
+              {jobs.filter((j) => j.category === cat.key).map((j) => (
+                <article class="card job-card">
+                  <div class="row row--between wrap" style="gap:12px">
+                    <div>
+                      <h3 style="font-size:1.05rem;margin-bottom:6px">{j.title}</h3>
+                      <div class="tag-list">
+                        <span class="tag"><Icon name="briefcase" size={13} style="vertical-align:-2px;margin-right:4px" />{j.type}</span>
+                        <span class="tag"><Icon name="map-pin" size={13} style="vertical-align:-2px;margin-right:4px" />{j.location}</span>
+                        <span class="tag"><Icon name="trending-up" size={13} style="vertical-align:-2px;margin-right:4px" />{j.exp}</span>
+                      </div>
+                    </div>
+                    <a href={`mailto:${site.email}?subject=Application:%20${encodeURIComponent(j.title)}`} class="btn btn--primary btn--sm">
+                      Apply Now <Icon name="arrow-right" size={14} />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p style="text-align:center;margin-top:var(--space-10);font-size:.85rem;color:var(--text-faint)">
+        Don't see your role? <a href="/contact" class="link-underline" style="color:var(--brand-600);font-weight:600">Get in touch</a> — we're always interested in talented people.
+      </p>
+    </div>
+  </section>
+
+  <CTA
+    title="Ready to do work that matters?"
+    description="Send us your resume and a short note about what you're interested in — we review every application personally."
+    primaryLabel="Send Application"
+    primaryHref={`/contact?subject=Job%20application`}
+    secondaryLabel="Learn About Us"
+    secondaryHref="/about"
+  />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: calc(76px + var(--space-16)) 0 var(--space-16);
+    overflow: hidden;
+    background: linear-gradient(180deg, #f4f6fd 0%, var(--bg) 100%);
+    text-align: center;
+  }
+  .crumbs { font-size: .85rem; color: var(--text-faint); margin-bottom: var(--space-4); }
+  .crumbs a { color: var(--brand-600); font-weight: 600; }
+  .job-groups {
+    display: grid;
+    gap: var(--space-10);
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .job-group-title {
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--brand-600);
+    margin-bottom: var(--space-4);
+  }
+  .job-card { padding: var(--space-5) var(--space-6); }
+</style>

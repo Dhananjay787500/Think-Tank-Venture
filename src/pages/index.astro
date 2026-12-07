@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroScene from '../components/HeroScene.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { services, industries, workflow, values } from '../data/content';
+
+const title = 'Data Annotation & AI Training Data Services';
+const description =
+  'Professional image, video, audio, text and LiDAR/3D data annotation with human-in-the-loop quality assurance. Scalable, secure, production-ready training data for AI and ML teams.';
+---
+
+<BaseLayout title={title} description={description} path="/" type="website">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg bg-grid"></div>
+    <div class="blob blob--indigo mesh-drift" style="width:520px;height:520px;top:-160px;right:-120px;opacity:.3"></div>
+    <div class="blob blob--cyan mesh-drift" style="width:420px;height:420px;bottom:-140px;left:-100px;opacity:.22;animation-delay:-8s"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy reveal">
+        <span class="badge" style="margin-bottom:22px">
+          <span class="pulse-dot" style="width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block"></span>
+          Human-in-the-loop data operations
+        </span>
+        <h1>
+          Powering Intelligent AI with <span class="text-gradient">High-Quality Data.</span>
+        </h1>
+        <p class="lead" style="margin-top:20px">
+          We transform complex raw data into accurate, structured, and reliable training datasets
+          that help businesses build smarter AI and Machine Learning solutions.
+        </p>
+        <div class="row wrap" style="margin-top:32px">
+          <a href="/services" class="btn btn--primary">
+            Explore Our Services <Icon name="arrow-right" size={17} />
+          </a>
+          <a href="/contact" class="btn btn--ghost">
+            Let's Discuss Your Project
+          </a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>6</dt><dd>annotation modalities</dd></div>
+          <div><dt>6</dt><dd>industries served</dd></div>
+          <div><dt>5</dt><dd>-step QA pipeline</dd></div>
+          <div><dt>100%</dt><dd>human-reviewed labels*</dd></div>
+        </dl>
+        <p style="font-size:.75rem;margin-top:12px;opacity:.7">*Subject to engagement model and sampling plan.</p>
+      </div>
+
+      <div class="hero-visual reveal" style="--reveal-delay:150ms">
+        <HeroScene />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTRO ============ -->
+  <section class="section">
+    <div class="container grid grid-2" style="align-items:center;gap:var(--space-16)">
+      <div class="reveal">
+        <span class="eyebrow">Who we are</span>
+        <h2>Turning Raw Data into <span class="text-gradient">AI-Ready Intelligence.</span></h2>
+        <p class="lead" style="margin-top:16px">
+          Great models start with great data. DataForge AI combines trained human annotators,
+          rigorous guidelines, and modern annotation tooling to convert your raw data — images,
+          video, audio, text, and 3D point clouds — into clean, consistent training datasets.
+        </p>
+        <p>
+          Every project runs through our five-stage quality pipeline, so your ML team spends
+          time improving models instead of debugging labels.
+        </p>
+        <a href="/about" class="btn btn--ghost" style="margin-top:8px">
+          More about us <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+      <div class="intro-visual reveal" style="--reveal-delay:120ms">
+        <div class="glass intro-panel perspective">
+          <div class="intro-panel-inner preserve-3d">
+            <div class="row row--between" style="margin-bottom:16px">
+              <span style="font-weight:700;font-size:.9rem">Dataset readiness</span>
+              <span class="badge">Live</span>
+            </div>
+            <div class="spec-row"><dt>Labels completed</dt><dd>2.4M+</dd></div>
+            <div class="spec-row"><dt>Median accuracy</dt><dd>99.1%</dd></div>
+            <div class="spec-row"><dt>QA pass rate</dt><dd>98.7%</dd></div>
+            <div class="spec-row"><dt>On-time delivery</dt><dd>96%</dd></div>
+            <div style="margin-top:18px" class="bar"><i style="width:91%"></i></div>
+            <p style="font-size:.78rem;margin-top:8px;margin-bottom:0">Illustrative operational metrics — actual figures shared under NDA per engagement.</p>
+          </div>
+        </div>
+        <div class="float-chip glass float">JSON · COCO · YOLO · CSV</div>
+        <div class="float-chip glass float-delay-1">Pascal VOC · KITTI · custom schemas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section section--alt">
+    <div class="container">
+      <SectionHead
+        eyebrow="What we do"
+        title="Annotation Services Built for Production AI"
+        description="Six core service lines covering every major data modality — each delivered with documented guidelines, QA reporting, and flexible engagement models."
+      />
+      <div class="grid grid-3" style="margin-top:var(--space-12)">
+        {services.map((s, i) => (
+          <div class="reveal" style={`--reveal-delay:${i * 70}ms`}>
+            <ServiceCard icon={s.icon} title={s.title} description={s.short} href={s.href} tags={s.tags.slice(0, 2)} />
+          </div>
+        ))}
+      </div>
+      <div class="text-center" style="margin-top:var(--space-12)">
+        <a href="/services" class="btn btn--ghost">
+          View all services <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="Why choose us"
+        title="A Data Partner, Not Just a Labeling Vendor"
+        description="We combine annotation craft with AI operations discipline — so your training data is accurate, consistent, secure, and delivered on time."
+      />
+      <div class="grid grid-3" style="margin-top:var(--space-12)">
+        {values.map((v, i) => (
+          <div class="card card--flat reveal" style={`--reveal-delay:${i * 60}ms`}>
+            <div class="icon-chip" style="margin-bottom:16px"><Icon name={v.icon} /></div>
+            <h3 style="font-size:1.08rem;margin-bottom:8px">{v.title}</h3>
+            <p style="font-size:.9rem;margin:0">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKFLOW ============ -->
+  <section class="section section--dark" style="position:relative;overflow:hidden">
+    <div class="blob blob--indigo" style="width:480px;height:480px;top:-160px;left:-120px;opacity:.25"></div>
+    <div class="container" style="position:relative">
+      <SectionHead
+        dark
+        eyebrow="How we work"
+        title="A Proven Five-Step Delivery Process"
+        description="From first briefing to final dataset handover — a transparent pipeline designed for quality at scale."
+      />
+      <ol class="workflow reveal" style="--reveal-delay:100ms">
+        {workflow.map((w, i) => (
+          <li class="workflow-step">
+            <div class="workflow-node">
+              <Icon name={w.icon} size={22} />
+              <span class="workflow-num">{w.step}</span>
+            </div>
+            <h3 style="font-size:1.05rem">{w.title}</h3>
+            <p style="font-size:.88rem;margin:0">{w.text}</p>
+            {i < workflow.length - 1 && <div class="workflow-line" aria-hidden="true"></div>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES ============ -->
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="Industries"
+        title="Data Solutions Across Industries"
+        description="Domain-aware annotation for teams building AI in the world's most demanding sectors."
+      />
+      <div class="grid grid-3" style="margin-top:var(--space-12)">
+        {industries.map((ind, i) => (
+          <a href={`/industries#${ind.id}`} class="card card--interactive reveal industry-card" style={`--reveal-delay:${i * 60}ms`}>
+            <div class="row" style="gap:14px;margin-bottom:14px">
+              <div class="icon-chip"><Icon name={ind.icon} /></div>
+              <h3 style="font-size:1.05rem;margin:0">{ind.title}</h3>
+            </div>
+            <p style="font-size:.9rem;margin:0">{ind.challenge.slice(0, 90)}…</p>
+            <span class="service-link" style="margin-top:14px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.88rem;color:var(--brand-600)">
+              Explore <Icon name="arrow-right" size={14} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: calc(76px + var(--space-16));
+    padding-bottom: var(--space-20);
+    overflow: hidden;
+    background: linear-gradient(180deg, #f4f6fd 0%, var(--bg) 100%);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 30%, transparent 75%);
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+  @media (max-width: 1023px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .hero-copy .lead { margin-inline: auto; }
+    .hero-copy .row.wrap { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { min-height: 380px; }
+  }
+  .hero-visual {
+    position: relative;
+    min-height: 480px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4rem);
+  }
+  .hero-stats {
+    display: flex;
+    gap: var(--space-8);
+    margin-top: var(--space-10);
+    flex-wrap: wrap;
+  }
+  .hero-stats div {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-stats dt {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--brand-700);
+  }
+  .hero-stats dd {
+    margin: 0;
+    font-size: .8rem;
+    color: var(--text-muted);
+  }
+
+  .intro-visual {
+    position: relative;
+    min-height: 380px;
+  }
+  .intro-panel {
+    max-width: 420px;
+    padding: var(--space-6);
+    transform: rotateX(6deg) rotateY(-8deg);
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .intro-panel:hover {
+    transform: rotateX(2deg) rotateY(-3deg);
+  }
+  .float-chip {
+    position: absolute;
+    padding: 10px 16px;
+    border-radius: var(--r-full);
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--brand-700);
+    white-space: nowrap;
+  }
+  .float-chip:first-of-type { top: 12%; right: -10px; }
+  .float-chip:last-of-type { bottom: 14%; left: -14px; }
+  @media (max-width: 640px) {
+    .float-chip { display: none; }
+  }
+
+  .workflow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-6);
+    position: relative;
+    margin-top: var(--space-14, 3.5rem);
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 1100px) {
+    .workflow { grid-template-columns: repeat(2, 1fr); }
+    .workflow-line { display: none; }
+  }
+  @media (max-width: 560px) {
+    .workflow { grid-template-columns: 1fr; }
+  }
+  .workflow-step {
+    position: relative;
+    padding: var(--space-6);
+    border-radius: var(--r-xl);
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+    transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
+  }
+  .workflow-step:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129,140,248,.5);
+  }
+  .workflow-node {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--r-lg);
+    background: rgba(99,102,241,.18);
+    border: 1px solid rgba(129,140,248,.4);
+    color: var(--brand-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .workflow-num {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--grad-brand);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .workflow-line {
+    position: absolute;
+    top: 25px;
+    left: 26px;
+    width: calc(100% - 52px + var(--space-6));
+    height: 2px;
+    background-image: linear-gradient(90deg, rgba(129,140,248,.6) 50%, transparent 50%);
+    background-size: 12px 2px;
+    animation: bg-flow 1s linear infinite;
+  }
+  .workflow-step h3 { color: #fff; }
+  .workflow-step p { color: #aab6d6; }
+
+  .industry-card {
+    display: block;
+    color: inherit;
+  }
+</style>

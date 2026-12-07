@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  dark?: boolean;
+}
+
+const {
+  title = 'Ready to Build Better AI with Better Data?',
+  description = 'Tell us about your project — our team will respond with a scoped proposal, timeline, and pricing within one business day.',
+  primaryLabel = 'Start Your Project',
+  primaryHref = '/contact',
+  secondaryLabel = 'Explore Services',
+  secondaryHref = '/services',
+  dark = true,
+} = Astro.props;
+---
+
+<section class={`cta-band reveal ${dark ? 'section--dark' : 'section--alt'}`}>
+  <div class="blob blob--indigo" style="width:360px;height:360px;top:-140px;right:-60px;opacity:.3"></div>
+  <div class="blob blob--cyan" style="width:300px;height:300px;bottom:-120px;left:-40px;opacity:.22"></div>
+  <div class="container text-center" style="position:relative">
+    <h2>{title}</h2>
+    <p class="lead" style="margin-inline:auto">{description}</p>
+    <div class="row wrap" style="justify-content:center;gap:14px;margin-top:8px">
+      <a href={primaryHref} class="btn btn--primary">
+        {primaryLabel} <Icon name="arrow-right" size={17} />
+      </a>
+      <a href={secondaryHref} class={`btn ${dark ? 'btn--outline-light' : 'btn--ghost'}`}>
+        {secondaryLabel}
+      </a>
+    </div>
+    <p style="margin-top:20px;font-size:.85rem;opacity:.75">
+      Or email us directly at <a href={`mailto:${site.email}`} style="text-decoration:underline">{site.email}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    padding-block: var(--space-20);
+    overflow: hidden;
+  }
+</style>

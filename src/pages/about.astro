@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { values } from '../data/content';
+
+const title = 'About Us';
+const description =
+  'DataForge AI builds the data foundation for intelligent AI — combining human expertise, rigorous quality processes, and modern tooling to deliver training data teams can trust.';
+---
+
+<BaseLayout title={title} description={description} path="/about">
+  <!-- Intro -->
+  <section class="page-hero">
+    <div class="blob blob--indigo" style="width:420px;height:420px;top:-140px;right:-80px;opacity:.3"></div>
+    <div class="container" style="position:relative;text-align:center">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">About Us</span>
+      </nav>
+      <h1>Building the Data Foundation for <span class="text-gradient">Intelligent AI.</span></h1>
+      <p class="lead" style="max-width:64ch;margin-inline:auto">
+        We are a data annotation and AI data services company helping technology teams transform
+        raw, unstructured data into accurate, structured, production-ready training datasets.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission / Vision -->
+  <section class="section">
+    <div class="container grid grid-2" style="gap:var(--space-8)">
+      <div class="card card--interactive reveal" style="background:var(--grad-brand-soft);border-color:var(--brand-100)">
+        <div class="icon-chip icon-chip--lg" style="margin-bottom:18px"><Icon name="target" size={30} /></div>
+        <span class="badge" style="margin-bottom:12px">Our Mission</span>
+        <p style="font-size:1.08rem;color:var(--ink-900);font-weight:500;margin:0">
+          "To empower AI innovation by delivering accurate, reliable, and scalable data
+          annotation solutions."
+        </p>
+      </div>
+      <div class="card card--interactive reveal" style="--reveal-delay:100ms">
+        <div class="icon-chip icon-chip--lg" style="margin-bottom:18px"><Icon name="eye" size={30} /></div>
+        <span class="badge" style="margin-bottom:12px">Our Vision</span>
+        <p style="font-size:1.08rem;color:var(--ink-900);font-weight:500;margin:0">
+          "To become a trusted data partner for organizations building the next generation of
+          intelligent technologies."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Human + AI visual -->
+  <section class="section section--alt">
+    <div class="container grid grid-2" style="align-items:center;gap:var(--space-16)">
+      <div class="reveal">
+        <span class="eyebrow">Human-in-the-loop</span>
+        <h2>Where Human Expertise Meets Machine Scale</h2>
+        <p class="lead" style="margin-top:16px">
+          AI models are only as good as their training data. Our human-in-the-loop methodology
+          pairs trained annotators with smart tooling — combining human judgment on edge cases
+          with automation for speed, consistency, and scale.
+        </p>
+        <ul class="check-list" style="margin-top:20px">
+          <li>Versioned annotation guidelines calibrated on gold-standard sets</li>
+          <li>Multi-tier QA: automated checks, senior review, agreement scoring</li>
+          <li>Domain-trained annotators for specialized modalities</li>
+          <li>Full traceability from raw data to delivered labels</li>
+        </ul>
+      </div>
+      <div class="reveal" style="--reveal-delay:120ms">
+        <svg viewBox="0 0 480 360" class="about-svg" role="img" aria-label="Illustration of human annotators and AI systems connected through data pipelines">
+          <defs>
+            <linearGradient id="ab-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="360" rx="24" fill="#0d1630"/>
+          <!-- humans -->
+          <g transform="translate(60 90)">
+            <circle cx="0" cy="0" r="26" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+            <circle cx="0" cy="-8" r="9" fill="#a5b4fc"/>
+            <path d="M-22 26 q22 -26 44 0" fill="#4f46e5"/>
+          </g>
+          <g transform="translate(60 230)">
+            <circle cx="0" cy="0" r="26" fill="#164e63" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="0" cy="-8" r="9" fill="#67e8f9"/>
+            <path d="M-22 26 q22 -26 44 0" fill="#0891b2"/>
+          </g>
+          <text x="60" y="290" fill="#aab6d6" font-size="13" font-family="Inter" text-anchor="middle">Expert annotators</text>
+          <!-- pipeline -->
+          <path d="M110 110 C 180 110, 180 180, 250 180" fill="none" stroke="url(#ab-g)" stroke-width="2.5" stroke-dasharray="7 6" class="flow-line"/>
+          <path d="M110 230 C 180 230, 180 180, 250 180" fill="none" stroke="url(#ab-g)" stroke-width="2.5" stroke-dasharray="7 6" class="flow-line"/>
+          <!-- AI core -->
+          <g transform="translate(330 180)">
+            <circle r="52" fill="#111a33" stroke="#6366f1" stroke-width="2"/>
+            <circle r="34" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4 5" class="spin-slow" style="transform-origin:center"/>
+            <rect x="-16" y="-16" width="32" height="32" rx="8" fill="url(#ab-g)"/>
+          </g>
+          <path d="M382 180 L430 180" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6 5" class="flow-line"/>
+          <g transform="translate(440 180)">
+            <rect x="-30" y="-22" width="60" height="44" rx="10" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
+            <path d="M-14 -6 h28 M-14 2 h28 M-14 10 h16" stroke="#a5b4fc" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <text x="330" y="268" fill="#aab6d6" font-size="13" font-family="Inter" text-anchor="middle">Trained models</text>
+          <!-- floating labels -->
+          <g font-family="Inter,system-ui" font-size="11" fill="#c7d2fe">
+            <rect x="200" y="60" width="86" height="20" rx="10" fill="#312e81"/>
+            <text x="212" y="74">QA reports</text>
+            <rect x="330" y="60" width="96" height="20" rx="10" fill="#164e63"/>
+            <text x="342" y="74">clean datasets</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach + QA -->
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="How we work"
+        title="Our Approach to Data Quality"
+        description="Quality is engineered into every stage — not inspected at the end."
+      />
+      <div class="grid grid-3" style="margin-top:var(--space-12)">
+        <div class="card reveal">
+          <div class="icon-chip" style="margin-bottom:16px"><Icon name="file-text" /></div>
+          <h3>Guideline Engineering</h3>
+          <p>We co-create detailed annotation guidelines with your team, versioned and unambiguous — the contract every label is measured against.</p>
+        </div>
+        <div class="card reveal" style="--reveal-delay:80ms">
+          <div class="icon-chip" style="margin-bottom:16px"><Icon name="users" /></div>
+          <h3>Calibrated Annotators</h3>
+          <p>Annotators train on gold-standard sets and pass qualification exams before touching production data. Performance is continuously monitored.</p>
+        </div>
+        <div class="card reveal" style="--reveal-delay:160ms">
+          <div class="icon-chip" style="margin-bottom:16px"><Icon name="shield-check" /></div>
+          <h3>Multi-Tier QA</h3>
+          <p>Automated validation, senior reviewer audits, and inter-annotator agreement scoring catch errors before delivery — every time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section section--alt">
+    <div class="container">
+      <SectionHead eyebrow="Culture" title="Core Values" />
+      <div class="grid grid-3" style="margin-top:var(--space-12)">
+        {values.map((v, i) => (
+          <div class="reveal" style={`--reveal-delay:${i * 60}ms`}>
+            <div class="row" style="gap:12px;margin-bottom:10px">
+              <Icon name={v.icon} size={20} class="" />
+              <h3 style="font-size:1.02rem;margin:0;color:var(--brand-700)">{v.title}</h3>
+            </div>
+            <p style="font-size:.9rem;margin:0">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section class="section section--dark">
+    <div class="container grid grid-2" style="align-items:center;gap:var(--space-16)">
+      <div class="reveal">
+        <span class="eyebrow">Trust & security</span>
+        <h2>Committed to Data Security</h2>
+        <p>
+          Your data is sensitive — we treat it that way. We operate under strict confidentiality
+          practices designed to protect your datasets throughout the engagement:
+        </p>
+        <ul class="check-list check-list--light" style="margin-top:16px">
+          <li>Role-based access controls and least-privilege tooling</li>
+          <li>Encrypted data transfer and storage</li>
+          <li>Confidentiality agreements with team members</li>
+          <li>Data retention and deletion per your policy</li>
+          <li>Audit-ready workflows and access logs</li>
+        </ul>
+        <p style="margin-top:16px;font-size:.88rem;opacity:.8">
+          Need specific compliance requirements (e.g., HIPAA-aware workflows, on-prem tooling,
+          air-gapped annotation)? Tell us during scoping — we'll design around them.
+        </p>
+      </div>
+      <div class="reveal" style="--reveal-delay:120ms">
+        <div class="glass-dark-card">
+          <div class="row" style="gap:12px;margin-bottom:16px">
+            <div class="icon-chip" style="background:rgba(99,102,241,.2);border-color:rgba(129,140,248,.4);color:#c7d2fe"><Icon name="lock" size={22} /></div>
+            <h3 style="margin:0;color:#fff">Security checklist</h3>
+          </div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Access control</dt><dd>RBAC + SSO ready</dd></div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Encryption</dt><dd>AES-256 at rest / TLS 1.3</dd></div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Retention</dt><dd>Configurable / auto-purge</dd></div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Compliance</dt><dd>NDA · DPA available</dd></div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,.1)"><dt>Audit trail</dt><dd>Full label provenance</dd></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Want to work with a team that cares about data quality?"
+    description="Explore open roles or reach out to discuss how we can support your AI data needs."
+    primaryLabel="See Careers"
+    primaryHref="/careers"
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact"
+  />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: calc(76px + var(--space-16)) 0 var(--space-16);
+    overflow: hidden;
+    background: linear-gradient(180deg, #f4f6fd 0%, var(--bg) 100%);
+    text-align: center;
+  }
+  .crumbs {
+    font-size: .85rem; color: var(--text-faint); margin-bottom: var(--space-4);
+  }
+  .crumbs a { color: var(--brand-600); font-weight: 600; }
+  .about-svg { width: 100%; height: auto; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); }
+  .glass-dark-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--r-xl);
+    padding: var(--space-8);
+    backdrop-filter: blur(12px);
+  }
+  .spec-row dt { color: #8291b3; }
+  .spec-row dd { color: #fff; }
+</style>

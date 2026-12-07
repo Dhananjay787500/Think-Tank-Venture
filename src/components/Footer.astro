@@ -1,0 +1,174 @@
+---
+import { navLinks, site } from '../config/site';
+import Icon from './Icon.astro';
+
+const services = [
+  { label: 'Image Annotation', href: '/services#image' },
+  { label: 'Video Annotation', href: '/services#video' },
+  { label: 'Audio Annotation', href: '/services#audio' },
+  { label: 'Text Annotation', href: '/services#text' },
+  { label: 'LiDAR / 3D Annotation', href: '/services#lidar' },
+  { label: 'AI Model Evaluation', href: '/services#evaluation' },
+];
+---
+
+<footer class="footer section--dark" style="padding-top:var(--space-16)">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="row" style="gap:12px;margin-bottom:16px" aria-label={`${site.name} — home`}>
+          <img src="/logo/logo.svg" alt="" width="42" height="42" style="height:42px;width:auto" />
+          <span style="font-family:var(--font-display);font-weight:700;font-size:1.15rem">
+            Data<span style="background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent">Forge</span> AI
+          </span>
+        </a>
+        <p style="max-width:34ch;font-size:0.92rem">
+          {site.tagline}. We help AI teams turn complex raw data into accurate, structured,
+          production-ready training datasets.
+        </p>
+        <div class="row" style="gap:10px;margin-top:20px">
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="DataForge AI on LinkedIn">
+            <Icon name="linkedin" size={18} />
+          </a>
+          <a href={`mailto:${site.email}`} class="social-link" aria-label={`Email ${site.email}`}>
+            <Icon name="mail" size={18} />
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h3 class="footer-heading">Company</h3>
+        <ul class="footer-list">
+          {
+            navLinks.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer services">
+        <h3 class="footer-heading">Services</h3>
+        <ul class="footer-list">
+          {
+            services.map((s) => (
+              <li>
+                <a href={s.href}>{s.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="footer-heading">Contact</h3>
+        <ul class="footer-list footer-contact">
+          <li class="row" style="gap:10px">
+            <Icon name="mail" size={16} />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li class="row" style="gap:10px">
+            <Icon name="phone" size={16} />
+            <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a>
+          </li>
+          <li class="row" style="gap:10px">
+            <Icon name="map-pin" size={16} />
+            <span>{site.location}</span>
+          </li>
+          <li class="row" style="gap:10px">
+            <Icon name="clock" size={16} />
+            <span>{site.hours}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="row row--between wrap footer-bottom">
+      <p style="font-size:0.85rem;margin:0">
+        © {new Date().getFullYear()} {site.name}. All rights reserved.
+      </p>
+      <div class="row" style="gap:20px;font-size:0.85rem">
+        <a href="/privacy" class="link-underline">Privacy Policy</a>
+        <a href="/contact" class="link-underline">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-bottom: var(--space-8);
+  }
+  .footer-grid {
+    display: grid;
+    gap: var(--space-10);
+    grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr;
+  }
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .footer-heading {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: var(--space-4);
+  }
+  .footer-list li {
+    margin-bottom: var(--space-2);
+    font-size: 0.92rem;
+  }
+  .footer-list a {
+    color: #aab6d6;
+    transition: color var(--dur-fast);
+  }
+  .footer-list a:hover {
+    color: #fff;
+  }
+  .footer-contact li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-contact svg {
+    color: var(--brand-300);
+    flex-shrink: 0;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-full);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #c4cde4;
+    transition:
+      color var(--dur-fast),
+      border-color var(--dur-fast),
+      transform var(--dur-fast);
+  }
+  .social-link:hover {
+    color: #fff;
+    border-color: var(--brand-400);
+    transform: translateY(-2px);
+  }
+  .footer-bottom {
+    color: #8291b3;
+  }
+  .footer-bottom a {
+    color: #aab6d6;
+  }
+</style>

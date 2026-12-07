@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+  href: string;
+  linkLabel?: string;
+  tags?: string[];
+}
+
+const { icon, title, description, href, linkLabel = 'Learn More', tags = [] } = Astro.props;
+---
+
+<article class="card card--interactive service-card reveal">
+  <div class="icon-chip" style="margin-bottom:20px">
+    <Icon name={icon} />
+  </div>
+  <h3 style="margin-bottom:10px">{title}</h3>
+  <p style="font-size:.93rem;margin-bottom:16px">{description}</p>
+  {tags.length > 0 && (
+    <div class="tag-list" style="margin-bottom:18px">
+      {tags.map((t) => <span class="tag">{t}</span>)}
+    </div>
+  )}
+  <a href={href} class="service-link">
+    {linkLabel} <Icon name="arrow-right" size={15} />
+  </a>
+</article>
+
+<style>
+  .service-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .service-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--brand-600);
+    transition: gap var(--dur-fast) var(--ease-out);
+  }
+  .service-link svg {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .service-card:hover .service-link {
+    gap: 10px;
+  }
+  .service-card:hover .service-link svg {
+    transform: translateX(3px);
+  }
+</style>

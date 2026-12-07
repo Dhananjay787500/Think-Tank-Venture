@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/content';
+import { site } from '../config/site';
+
+const title = 'Data Annotation Services';
+const description =
+  'Image, video, audio, text, LiDAR/3D annotation and AI model evaluation — delivered with documented guidelines, multi-tier QA, and scalable human-in-the-loop workflows.';
+---
+
+<BaseLayout title={title} description={description} path="/services">
+  <!-- Page hero -->
+  <section class="page-hero">
+    <div class="blob blob--indigo" style="width:420px;height:420px;top:-140px;right:-80px;opacity:.3"></div>
+    <div class="blob blob--cyan" style="width:340px;height:340px;bottom:-120px;left:-60px;opacity:.2"></div>
+    <div class="container" style="position:relative">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Services</span>
+      </nav>
+      <h1>Data Annotation <span class="text-gradient">Services.</span></h1>
+      <p class="lead" style="max-width:60ch">
+        End-to-end annotation across every major modality — powered by trained annotators,
+        versioned guidelines, and a QA pipeline built for production-grade AI.
+      </p>
+    </div>
+  </section>
+
+  <!-- Service sections -->
+  {services.map((s, i) => (
+    <section class={`section ${i % 2 === 1 ? 'section--alt' : ''}`} id={s.id}>
+      <div class="container svc-row">
+        <div class={`svc-copy reveal ${i % 2 === 1 ? 'svc-copy--last' : ''}`}>
+          <div class="icon-chip icon-chip--lg" style="margin-bottom:20px">
+            <Icon name={s.icon} size={30} />
+          </div>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">{s.title}</h2>
+          <p class="lead" style="font-size:1.05rem">{s.description}</p>
+
+          <h3 style="font-size:1rem;margin-top:24px;margin-bottom:12px">What we deliver</h3>
+          <ul class="check-list svc-details">
+            {s.details.map((d) => <li>{d}</li>)}
+          </ul>
+
+          <h3 style="font-size:1rem;margin-top:24px;margin-bottom:12px">Typical use cases</h3>
+          <div class="tag-list">
+            {s.useCases.map((u) => <span class="tag">{u}</span>)}
+          </div>
+
+          <div class="row wrap" style="margin-top:28px">
+            <a href="/contact?service={s.title}" class="btn btn--primary btn--sm">
+              Get a quote <Icon name="arrow-right" size={15} />
+            </a>
+            <a href="/contact" class="btn btn--ghost btn--sm">Discuss requirements</a>
+          </div>
+        </div>
+        <div class={`svc-visual-wrap reveal ${i % 2 === 1 ? 'svc-visual-wrap--last' : ''}`} style="--reveal-delay:120ms">
+          <ServiceVisual id={s.id} />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- Engagement models -->
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="Engagement"
+        title="Flexible Ways to Work With Us"
+        description="Choose the model that fits your stage — from a single pilot batch to a fully dedicated annotation pod."
+      />
+      <div class="grid grid-3" style="margin-top:var(--space-12)">
+        <div class="card reveal">
+          <h3>Pilot Project</h3>
+          <p>Fixed-scope batch to validate quality and workflow on a sample of your data. Ideal for evaluating fit before committing.</p>
+        </div>
+        <div class="card reveal" style="--reveal-delay:80ms">
+          <h3>Project-Based</h3>
+          <p>Defined dataset, guidelines, timeline, and SLA. You get a complete, QA-reported deliverable at a fixed scope.</p>
+        </div>
+        <div class="card reveal" style="--reveal-delay:160ms">
+          <h3>Dedicated Pod</h3>
+          <p>A standing team of annotators and reviewers embedded in your workflow — for continuous, high-volume labeling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Not sure which service fits?"
+    description={`Describe your data and goals — we'll recommend the right annotation approach, tooling, and engagement model. Email ${site.email} or send us a project brief.`}
+    primaryLabel="Talk to Our Team"
+    secondaryLabel="See Industries"
+    secondaryHref="/industries"
+  />
+</BaseLayout>
+
+<style>
+  .svc-details {
+    columns: 2;
+    column-gap: 32px;
+  }
+  @media (max-width: 640px) {
+    .svc-details { columns: 1; }
+  }
+  .page-hero {
+    position: relative;
+    padding: calc(76px + var(--space-16)) 0 var(--space-16);
+    overflow: hidden;
+    background: linear-gradient(180deg, #f4f6fd 0%, var(--bg) 100%);
+    text-align: center;
+  }
+  .crumbs {
+    font-size: .85rem;
+    color: var(--text-faint);
+    margin-bottom: var(--space-4);
+  }
+  .crumbs a { color: var(--brand-600); font-weight: 600; }
+  .svc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: center;
+  }
+  @media (max-width: 960px) {
+    .svc-row { grid-template-columns: 1fr; gap: var(--space-10); }
+    .svc-copy--last { order: 2; }
+    .svc-visual-wrap--last { order: 1; }
+  }
+</style>

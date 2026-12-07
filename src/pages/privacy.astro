@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+
+const title = 'Privacy Policy';
+const description = `Privacy policy for ${site.name} — how we collect, use, and protect your information.`;
+---
+
+<BaseLayout title={title} description={description} path="/privacy">
+  <section class="page-hero">
+    <div class="container" style="position:relative;max-width:760px">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Privacy Policy</span>
+      </nav>
+      <h1>Privacy Policy</h1>
+      <p class="lead">Last updated: {new Date().getFullYear()}</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container prose" style="max-width:760px">
+      <h2>Information we collect</h2>
+      <p>
+        When you contact us through this website, we collect the information you provide —
+        such as your name, business email, company, phone number, and project details.
+        We do not collect personal data through tracking cookies on this site.
+      </p>
+
+      <h2>How we use your information</h2>
+      <ul class="check-list">
+        <li>To respond to inquiries and prepare project proposals</li>
+        <li>To discuss potential employment opportunities</li>
+        <li>To improve our services and website content</li>
+      </ul>
+
+      <h2>Data sharing</h2>
+      <p>
+        We do not sell your personal information. Form submissions are delivered to our team
+        through our form processing provider (Formspree) and are used solely to respond to you.
+      </p>
+
+      <h2>Data retention</h2>
+      <p>
+        Inquiry data is retained only as long as needed to handle your request and maintain
+        business records, after which it is deleted or anonymized.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You may request access to, correction of, or deletion of your personal information at any
+        time by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy? Reach us at <a href={`mailto:${site.email}`}>{site.email}</a>
+        or {site.phone}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: calc(76px + var(--space-16)) 0 var(--space-12);
+    overflow: hidden;
+    background: linear-gradient(180deg, #f4f6fd 0%, var(--bg) 100%);
+    text-align: center;
+  }
+  .crumbs { font-size: .85rem; color: var(--text-faint); margin-bottom: var(--space-4); }
+  .crumbs a { color: var(--brand-600); font-weight: 600; }
+  .prose h2 { font-size: 1.4rem; margin-top: var(--space-10); }
+  .prose p, .prose li { color: var(--text-muted); }
+  .prose a { color: var(--brand-600); font-weight: 600; }
+</style>
