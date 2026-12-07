@@ -12,7 +12,7 @@ const services = [
 ];
 ---
 
-<footer class="footer section--dark" style="padding-top:var(--space-16)">
+<footer class="footer" style="padding-top:var(--space-16);background:var(--bg-soft);border-top:1px solid var(--border)">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -123,7 +123,7 @@ const services = [
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--text);
     margin-bottom: var(--space-4);
   }
   .footer-list li {
@@ -131,11 +131,11 @@ const services = [
     font-size: 0.92rem;
   }
   .footer-list a {
-    color: #aab6d6;
+    color: var(--text-muted);
     transition: color var(--dur-fast);
   }
   .footer-list a:hover {
-    color: #fff;
+    color: var(--brand-600);
   }
   .footer-contact li {
     display: flex;
@@ -143,7 +143,7 @@ const services = [
     gap: 10px;
   }
   .footer-contact svg {
-    color: var(--brand-300);
+    color: var(--brand-500);
     flex-shrink: 0;
   }
   .social-link {
@@ -153,8 +153,9 @@ const services = [
     width: 40px;
     height: 40px;
     border-radius: var(--r-full);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #c4cde4;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
     transition:
       color var(--dur-fast),
       border-color var(--dur-fast),
@@ -162,13 +163,17 @@ const services = [
   }
   .social-link:hover {
     color: #fff;
-    border-color: var(--brand-400);
+    background: var(--brand-600);
+    border-color: var(--brand-600);
     transform: translateY(-2px);
   }
   .footer-bottom {
-    color: #8291b3;
+    color: var(--text-faint);
   }
   .footer-bottom a {
-    color: #aab6d6;
+    color: var(--text-muted);
+  }
+  .footer-bottom a:hover {
+    color: var(--brand-600);
   }
 </style>
