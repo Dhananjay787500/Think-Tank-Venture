@@ -59,27 +59,27 @@ A ready-made workflow is included at `.github/workflows/deploy.yml`.
 
 ## Contact form
 
-The form submits to **Formspree** when configured; otherwise it gracefully falls back to a pre-filled `mailto:` link to your support email.
+The form is preconfigured to submit to the Formspree endpoint defined in `src/config/site.ts`. If form delivery is not configured, it gracefully falls back to a pre-filled `mailto:` link to your support email.
 
-### Setup (5 minutes)
+### Override the form endpoint
 
 1. Create a free account at https://formspree.io → **New form**.
-2. Copy your form endpoint ID (the part after `/f/`).
+2. Copy your form endpoint ID (the part after `/f/`) or full endpoint URL.
 3. Set the environment variable:
 
    | Platform  | Where |
    | --------- | ----- |
-   | Local     | `.env` → `PUBLIC_FORMSPREE_ID=abc123` |
+   | Local     | `.env` → `PUBLIC_FORMSPREE_ID=abc123` or `PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/abc123` |
    | Vercel    | Project → Settings → Environment Variables |
    | Netlify   | Site → Site settings → Environment variables |
    | GH Pages  | Repo → Settings → Secrets and variables → Actions → `PUBLIC_FORMSPREE_ID` (add to workflow `env:`) |
 
-4. Redeploy.
+4. Rebuild and redeploy.
 
 ### Alternatives
 
 - **Formspree alternative endpoints:** set `PUBLIC_FORMSPREE_ENDPOINT` to any endpoint that accepts `POST` with `multipart/form-data` or `application/x-www-form-urlencoded` and returns 2xx (e.g., Web3Forms, Basin, Getform).
-- **No backend at all:** leave `PUBLIC_FORMSPREE_ID` empty — the form shows your support email with a pre-filled message.
+- **No backend at all:** clear `defaultFormspreeEndpoint` in `src/config/site.ts` and do not set the env vars — the form shows your support email with a pre-filled message.
 
 The form includes: required-field validation, email format validation, phone format check, loading state, success/error messages, and a hidden honeypot field for spam.
 

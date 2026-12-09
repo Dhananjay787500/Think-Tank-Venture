@@ -5,6 +5,8 @@
  * changes required for rebranding basics.
  */
 
+const defaultFormspreeEndpoint = 'https://formspree.io/f/mzegdrjr';
+
 export const site = {
   name: import.meta.env.PUBLIC_COMPANY_NAME ?? 'Think Tank Venture',
   tagline: 'High-quality data annotation for intelligent AI',
@@ -23,7 +25,7 @@ export const site = {
     import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ??
     (import.meta.env.PUBLIC_FORMSPREE_ID
       ? `https://formspree.io/f/${import.meta.env.PUBLIC_FORMSPREE_ID}`
-      : ''),
+      : defaultFormspreeEndpoint),
 };
 
 export const navLinks = [

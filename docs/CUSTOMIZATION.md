@@ -55,7 +55,7 @@ Page-specific copy (headlines, hero text) is directly in each file under `src/pa
 
 ## 5. Contact form
 
-See [DEPLOYMENT.md](DEPLOYMENT.md#contact-form). No code changes needed — it's env-driven.
+See [DEPLOYMENT.md](DEPLOYMENT.md#contact-form). The endpoint is configured in `src/config/site.ts` and can be overridden with env vars.
 
 ## 6. SEO
 

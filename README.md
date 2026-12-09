@@ -13,7 +13,7 @@ A premium, fully static marketing website for a professional **data annotation a
 - **3D-style visuals** — floating annotation bounding boxes, neural-network SVG, CSS 3D cube, particle canvas, glassmorphism cards (no heavy WebGL dependency; fast on low-end devices)
 - **SEO ready** — unique titles/descriptions, canonical URLs, Open Graph + Twitter cards, XML sitemap, robots.txt, JSON-LD Organization schema, semantic HTML
 - **Accessible** — skip link, ARIA labels, focus styles, `prefers-reduced-motion` support
-- **Contact form** — client-side validation, honeypot spam protection, loading/success/error states, Formspree-ready (or graceful `mailto:` fallback)
+- **Contact form** — client-side validation, honeypot spam protection, loading/success/error states, Formspree-powered (with graceful `mailto:` fallback)
 - **Fast** — static HTML output, system font stack + two Google fonts, minimal JS (~few KB)
 
 ## Tech stack
@@ -25,7 +25,7 @@ A premium, fully static marketing website for a professional **data annotation a
 | Styling  | Custom CSS design tokens + scoped `<style>`   |
 | Icons    | Inline SVG set (Lucide-style, `Icon.astro`)   |
 | 3D       | CSS 3D transforms + SVG + canvas particles    |
-| Forms    | Formspree (optional, env-configured)          |
+| Forms    | Formspree (default endpoint configured, env-overridable) |
 | Deploy   | Vercel / Netlify / GitHub Pages               |
 
 ## Project structure
@@ -75,7 +75,7 @@ npm run format     # Prettier
 
 Everything business-specific lives in **two files** — you rarely need to touch components:
 
-- `src/config/site.ts` + `.env.example` — company name, email, phone, location, LinkedIn, Formspree ID
+- `src/config/site.ts` + `.env.example` — company name, email, phone, location, LinkedIn, Formspree endpoint override
 - `src/data/content.ts` — services, industries, workflow, values, job listings
 - `public/logo/think-tank-venture-logo.png` — logo artwork
 
@@ -83,13 +83,13 @@ See **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)** for step-by-step branding
 
 ## Contact form setup
 
-The form works out of the box in "email fallback" mode (it builds a pre-filled `mailto:` link). To receive submissions directly:
+The contact form is already connected to the Formspree endpoint configured in `src/config/site.ts`. To use a different form:
 
-1. Create a free form at [formspree.io](https://formspree.io) and copy your form ID.
-2. Set `PUBLIC_FORMSPREE_ID=your_id` in `.env` (or your host's env vars).
-3. Redeploy.
+1. Create a free form at [formspree.io](https://formspree.io) and copy your form ID or endpoint URL.
+2. Set `PUBLIC_FORMSPREE_ID=your_id` or `PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your_id` in `.env` (or your host's env vars).
+3. Rebuild and redeploy.
 
-Details: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#contact-form)**.
+If form delivery is not configured, the form falls back to a pre-filled `mailto:` link. Details: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#contact-form)**.
 
 ## GitHub upload
 

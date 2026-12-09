@@ -82,10 +82,10 @@ Some Hostinger plans support **Git → Deploy website**. If you see it:
 
 ## Contact form on Hostinger
 
-The form works **without any backend** — when no form service is configured it produces a pre-filled email to `hr@thinktankventure.in`. To receive submissions directly in an inbox/dashboard:
+The form is preconfigured to submit to the Formspree endpoint in `src/config/site.ts`, so submissions are delivered to the connected Formspree inbox/dashboard. To change the endpoint:
 
-1. Create a free form at https://formspree.io → copy your form ID.
-2. Rebuild locally with the ID set, then re-upload `dist/`:
+1. Create or open your form at https://formspree.io and copy the form ID or endpoint URL.
+2. Rebuild locally with the override set, then re-upload `dist/`:
 
 ```bash
 # Windows PowerShell
@@ -111,5 +111,5 @@ $env:PUBLIC_FORMSPREE_ID="your_form_id"; npm run build
 | Blank page / 404 on subpages | Make sure files went into `public_html` directly, not `public_html/dist/` |
 | Styles look broken | Hard-refresh (Ctrl+F5); check `_astro/` folder uploaded completely |
 | Domain shows Hostinger default page | Files aren't in `public_html`, or domain isn't pointed to this hosting plan |
-| Form does nothing | Expected until Formspree ID is set — it falls back to opening the visitor's email app |
+| Form does nothing | Check the endpoint in `src/config/site.ts`, confirm the Formspree form is active, and rebuild/re-upload `dist/` |
 | Old content still shows | Clear browser cache; Hostinger may cache briefly |

@@ -46,7 +46,7 @@ Copy `.env.example` to `.env` to customize without editing code:
 cp .env.example .env    # Windows PowerShell: copy .env.example .env
 ```
 
-Then fill in your company name, email, phone, and Formspree ID. See [DEPLOYMENT.md](DEPLOYMENT.md).
+Then fill in your company name, email, phone, or Formspree endpoint override. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Troubleshooting
 
